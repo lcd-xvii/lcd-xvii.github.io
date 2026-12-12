@@ -112,7 +112,7 @@ Y = 110011001000
 **正确性**：
 
 设裁剪后的整段长度为 $M$。两端已经匹配，内部只有 $M-2$ 个位置需要对齐。只操作内部较少的一类字符，所以内部操作数至多：
-$$\lfloor\frac{M-2}{2}\rfloor$$
+$$\left\lfloor\frac{M-2}{2}\right\rfloor$$
 
 再加上一次外层整段翻转：
-$$1+\lfloor\frac{M-2}{2}\rfloor=\lfloor\frac{M}{2}\rfloor\le\lfloor\frac{N}{2}\rfloor$$
+$$1+\left\lfloor\frac{M-2}{2}\right\rfloor=\left\lfloor\frac{M}{2}\right\rfloor\le\left\lfloor\frac{N}{2}\right\rfloor$$
