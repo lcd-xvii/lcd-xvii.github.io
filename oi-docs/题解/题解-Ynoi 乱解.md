@@ -1,6 +1,23 @@
 **篱莘龙是乃龙。**
 # Ynoi 题目乱解
-题目按题号排列。如果出现未经声明使用的变量，说明作者认为做过 Ynoi 的都知道意思。
+题目按题号排列。如果出现未经声明使用的变量，说明作者认为做过 Ynoi 的都应该理解变量含义。
+## P3934
+### 题意
+$$
+\begin{aligned}
+\textbf{Modify:}\quad&A_{[l,r]}\mathrel{+}=x\\
+\textbf{Query:}\quad&A_l^{A_{l+1}^{\dots^{A_r}}}\bmod p\\
+\textbf{Data Range:}\quad&l,r,n,m\sim5\times10^5,\quad A_i,x\sim2\times10^9,\quad p\sim2\times10^7
+\end{aligned}
+$$
+### 解法
+考虑用扩展欧拉定理：$a^{n\bmod\varphi(p)+\varphi(p)}\equiv a^n\pmod p$，前提是 $n\ge\varphi(p)$。
+- **Modify**：线段树上的区间加操作。
+- **Query**：从左向右压栈操作数，如果 $A_i<\varphi(p)$ 就不动 $p$。
+由于 $2\nmid p\implies2\mid\varphi(p)$ 且 $2\mid p\implies \varphi(p)\le\frac p2$，因此 $p$ 只降 $O(\log p)$ 次 $p$ 就降到 $1$，此时直接弹栈累记即可。
+
+
+---
 ## P5356
 ### 题意
 $$
@@ -36,4 +53,5 @@ $$
 - **并查集优化**：跳过连续非法元素，将它们的父亲直接指向下一个合法元素，实现路径压缩。
 - **树状数组优化**：支持 $O(n)$ 建树，核心是节点 $i$ 的初始值为 $(i-\operatorname{lowbit}(i),i]$ 的区间和。
 - **内存分配优化**：先统计每个因子在 $A$ 中的出现次数（枚举 $A_i$ 而非因子），将总容量拼成连续数组，用 `hd[i]` 记录起始偏移，第二次遍历再填入具体下标，避免动态分配。
-- **编译期优化**：`SPF` 数组可编译期计算，并限制计算次数（例如只计算奇数）以卡常。
+- **编译期优化**：`SPF` 数组可编译期计算，但需要限制计算次数（例如只计算奇数）。
+## P
